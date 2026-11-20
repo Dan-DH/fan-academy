@@ -91,11 +91,11 @@ export class Shaman extends Tribe {
         score += 30;
       }
 
-      if (board.isOrthogonalAdjacent(target, u)) maxScore += 10;
+      if (board.isOrthogonalAdjacent(target, u)) score += 10;
 
       const directionFromTargetToUnit = board.getAttackDirection(target.stats.boardPosition, u.stats.boardPosition);
 
-      if (this.getGeneralDirections(healDirection).includes(directionFromTargetToUnit)) maxScore += 5;
+      if (this.getGeneralDirections(healDirection).includes(directionFromTargetToUnit)) score += 5;
 
       if (score > maxScore) {
         maxScore = score;
