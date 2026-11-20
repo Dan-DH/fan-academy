@@ -14,7 +14,7 @@ export class Chieftain extends Tribe {
     super(data);
   }
 
-  attack(target: Hero | Crystal): void {
+  async attack(target: Hero | Crystal): Promise<void> {
     attackAnimation(this);
     const distance = getDistanceToTarget(this, target);
 
@@ -30,7 +30,7 @@ export class Chieftain extends Tribe {
         this.removeAttackModifiers();
       }
     } else {
-      damageToReflect += this.charge(target);
+      damageToReflect += await this.charge(target);
       this.removeAttackModifiers();
     }
 
@@ -67,9 +67,9 @@ export class Chieftain extends Tribe {
     return totalDamageToReflect;
   }
 
-  charge(target: Hero | Crystal): number {
+  async charge(target: Hero | Crystal): Promise<number> {
     // this.scene.sound.play(EGameSounds.ARCHER_ATTACK_MELEE);
-    this.move(this.getLandingTile(target), true);
+    await this.move(this.getLandingTile(target), true);
     turnIfBehind(this.context, this, target);
 
     const damageDealt = target.getsDamaged({
