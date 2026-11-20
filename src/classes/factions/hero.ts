@@ -279,8 +279,10 @@ export abstract class Hero extends Phaser.GameObjects.Container {
     const superCharge = this.status.has(StatusEffects.SUPER_CHARGE) ? 3 : 1;
     const priestessDebuff = this.status.has(StatusEffects.PRIESTESS_DEBUFF) ? 0.5 : 1;
     const paladinAura = this.stats.paladinAura! > 0 ? this.stats.paladinAura! * 0.05 + 1 : 1;
+    const bloodlustBuff = this.status.has(StatusEffects.BLOODLUST) ? 1.5 : 1;
+    const meatBuff = this.status.has(StatusEffects.MEAT) ? 2.75 : 1;
 
-    return roundToFive((this.stats.basePower + attackTileBuff) * unitHealingMult * superCharge * priestessDebuff * runeMetalBuff * paladinAura);
+    return roundToFive((this.stats.basePower + attackTileBuff) * unitHealingMult * superCharge * priestessDebuff * runeMetalBuff * paladinAura * bloodlustBuff * meatBuff);
   }
 
   getsHealed(healing: number, addText = true): number {
