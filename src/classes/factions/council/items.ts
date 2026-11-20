@@ -54,18 +54,20 @@ export class Inferno extends Item {
 
     enemyUnits?.forEach(u => {
       // Inferno removes KO'd enemy units
-      if (u instanceof Hero && u.stats.isKO) u.getsStompedOrDestroyed(this);
-
-      u.getsDamaged({
-        damage: damage,
-        attackType: EAttackType.MAGICAL,
-        attacker: this,
-        avoidKOs: true
-      });
+      if (u instanceof Hero && u.stats.isKO) {
+        u.getsStompedOrDestroyed(this);
+      } else {
+        u.getsDamaged({
+          damage: damage,
+          attackType: EAttackType.MAGICAL,
+          attacker: this,
+          avoidKOs: true
+        });
+      }
     });
 
     enemyUnits?.forEach(u => {
-      if (u instanceof Hero){
+      if (u.scene && u instanceof Hero){
         u.checkIfShouldBeKO();
         if (u.stats.unitType === EHeroes.PHANTOM && u.stats.isKO) u.removeFromGame();
       }
